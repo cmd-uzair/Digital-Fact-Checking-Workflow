@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A front-end fact-checking workflow prototype for CSE326.">
+  <title>Digital Fact-Checking Workflow</title>
+
+  <!-- Link to the stylesheet and the JavaScript file -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!--
+    PAGE LAYOUT
+    .app-shell = two columns: the sidebar on the left, the main content on the right
+  -->
+  <div class="app-shell">
+
+
+    <!-- ============================================================
+         SIDEBAR (left navigation)
+         ============================================================ -->
+    <aside class="sidebar" aria-label="Project navigation">
+
+      <!-- Logo and app name -->
+      <a class="brand" href="#dashboard">
+        <span class="logo">✓</span>
+        <span>
+          <strong>Verity</strong>
+          <small>Editorial desk</small>
+        </span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+
+      <!-- Each link jumps to the section with the matching id below -->
+      <nav aria-label="Main sections">
+        <a href="#dashboard">▣ Dashboard</a>
+        <a href="#article">＋ Article entry</a>
+        <a href="#claims">▤ Claim management</a>
+        <a href="#evidence">↗ Source &amp; evidence</a>
+        <a href="#review">◎ Verification review</a>
+        <a href="#approval">✓ Article approval</a>
+        <a href="#activity">◷ Activity overview</a>
+      </nav>
+
+      <p class="sidebar-note">
+        <strong>Evidence first</strong><br>
+        Every finding should point to a source readers can inspect.
+      </p>
+
+      <small class="sidebar-foot">CSE326 · Units I–IV prototype</small>
+    </aside>
+
+
+    <!-- ============================================================
+         MAIN CONTENT (right side)
+         ============================================================ -->
+    <main>
+
+      <!-- Top bar: breadcrumb on the left, user profile on the right -->
+      <header class="topbar">
+        <span>Workspace / Fact-checking desk</span>
+        <span class="profile">
+          <b>M.U.</b> Uzair · Senior reviewer
+        </span>
+      </header>
+
+      <div class="page">
+
+        <!-- Welcome banner -->
+        <section class="welcome">
+          <div>
+            <p class="eyebrow">EDITORIAL WORKSPACE · 24 OCT 2026</p>
+            <h1>Good morning, Uzair</h1>
+            <p>A clear view of claims, evidence, and decisions on your desk.</p>
+          </div>
+          <a class="button primary" href="#article">＋ New article</a>
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 1: DASHBOARD
+             ======================================================== -->
+        <section id="dashboard" class="section">
+
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">AT A GLANCE</p>
+              <h2>Desk overview</h2>
+            </div>
+            <span class="sample">● Sample workspace</span>
+          </div>
+
+          <!-- Five summary number cards -->
+          <div class="stats">
+            <article class="card stat">
+              <span>Total articles</span>
+              <strong>24</strong>
+              <small>Across desk categories</small>
+            </article>
+
+            <article class="card stat">
+              <span>Total claims</span>
+              <strong>86</strong>
+              <small>Identified for review</small>
+            </article>
+
+            <article class="card stat">
+              <span>Verified claims</span>
+              <strong>52</strong>
+              <small>Marked as supported</small>
+            </article>
+
+            <article class="card stat">
+              <span>Claims awaiting review</span>
+              <strong>18</strong>
+              <small>Need reviewer attention</small>
+            </article>
+
+            <article class="card stat">
+              <span>Articles awaiting approval</span>
+              <strong>3</strong>
+              <small>Ready for decision</small>
+            </article>
+          </div>
+
+          <!-- Two cards side by side: recent articles table + status chart -->
+          <div class="columns">
+
+            <!-- Recent articles table -->
+            <article class="card">
+              <h3>Recent articles</h3>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Article</th>
+                      <th>Publisher</th>
+                      <th>Claims</th>
+                      <th>Status</th>
+                      <th>Updated</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2024 Atlantic season</td>
+                      <td>Northline Journal</td>
+                      <td>8</td>
+                      <td>In review</td>
+                      <td>Today</td>
+                    </tr>
+                    <tr>
+                      <td>Latest population estimate</td>
+                      <td>Civic Ledger</td>
+                      <td>5</td>
+                      <td>Awaiting approval</td>
+                      <td>Yesterday</td>
+                    </tr>
+                    <tr>
+                      <td>City transit changes</td>
+                      <td>Metro Report</td>
+                      <td>11</td>
+                      <td>Reviewed</td>
+                      <td>22 Oct</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Donut chart (drawn with CSS) and its legend -->
+            <article class="card">
+              <h3>Verification status</h3>
+              <div class="chart-row">
+                <div class="donut" role="img"
+                     aria-label="52 supported, 14 contradicted, 11 partially supported, 6 unverified, 3 insufficient evidence">
+                  <b>86<small>claims</small></b>
+                </div>
+                <ul>
+                  <li>52 Supported</li>
+                  <li>14 Contradicted</li>
+                  <li>11 Partially supported</li>
+                  <li>6 Unverified</li>
+                  <li>3 Insufficient evidence</li>
+                </ul>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 2: ARTICLE ENTRY (form)
+             ======================================================== -->
+        <section id="article" class="section">
+          <p class="eyebrow">01 · START A REVIEW</p>
+          <h2>Article entry</h2>
+
+          <article class="card">
+            <form action="#article" method="get" class="form-grid">
+
+              <label>
+                Article title
+                <input type="text" placeholder="Article headline" required>
+              </label>
+
+              <label>
+                Article URL
+                <input type="url" placeholder="https://publication.org/story" required>
+              </label>
+
+              <label>
+                Publisher or author
+                <input type="text" required>
+              </label>
+
+              <label>
+                Publication date
+                <input type="date" required>
+              </label>
+
+              <label>
+                Category
+                <select required>
+                  <option value="">Choose category</option>
+                  <option>Climate &amp; environment</option>
+                  <option>Public data</option>
+                  <option>Health &amp; science</option>
+                </select>
+              </label>
+
+              <!-- "wide" makes this field span both columns -->
+              <label class="wide">
+                Article content
+                <textarea rows="3" placeholder="Paste a relevant article excerpt…" required></textarea>
+              </label>
+
+              <!-- Form buttons -->
+              <div class="wide actions">
+                <button type="reset" class="button">Clear</button>
+                <button type="button" class="button">Review article</button>
+                <button type="submit" class="button primary">Save article</button>
+              </div>
+
+            </form>
+          </article>
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 3: CLAIM MANAGEMENT
+             ======================================================== -->
+        <section id="claims" class="section">
+          <p class="eyebrow">02 · BREAK IT DOWN</p>
+          <h2>Claim management</h2>
+
+          <div class="columns">
+
+            <!-- Left card: list of example claims -->
+            <article class="card">
+
+              <!-- Claim CLM-024 -->
+              <span class="pill supported">Supported · CLM-024</span>
+              <h3>“The Atlantic basin saw 18 named storms during 2024.”</h3>
+              <p>Related article: A closer look at the Atlantic season · Added 22 Oct 2026</p>
+              <p class="note">Aisha Mehta: NOAA's season summary reports 18 named storms.</p>
+
+              <!-- Claim CLM-025 -->
+              <span class="pill partial">Partially supported · CLM-025</span>
+              <h3>“The season had the highest landfall count on record.”</h3>
+              <p>Related article · Added 22 Oct 2026</p>
+              <p class="note">Historical comparison needs more context.</p>
+
+              <!-- Claim CLM-026 -->
+              <span class="pill unverified">Unverified · CLM-026</span>
+              <h3>“Total storm damage exceeded $200 billion.”</h3>
+              <p>Related article · Added 23 Oct 2026</p>
+              <p class="note">Awaiting a comparable source.</p>
+
+              <!-- Key showing the two statuses not used above -->
+              <p class="status-key">
+                <span class="pill contradicted">Contradicted</span>
+                <span class="pill insufficient">Insufficient evidence</span>
+              </p>
+            </article>
+
+            <!-- Right card: form to add a new claim -->
+            <aside class="card">
+              <h3>Add a claim</h3>
+
+              <form action="#claims" method="get" class="form-grid">
+
+                <label class="wide">
+                  Claim statement
+                  <textarea required></textarea>
+                </label>
+
+                <label>
+                  Related article
+                  <select>
+                    <option>Atlantic season</option>
+                  </select>
+                </label>
+
+                <label>
+                  Claim category
+                  <select>
+                    <option>Climate</option>
+                    <option>Statistics</option>
+                  </select>
+                </label>
+
+                <label class="wide">
+                  Reviewer comments
+                  <textarea rows="2"></textarea>
+                </label>
+
+                <button class="button primary" type="submit">Add claim</button>
+              </form>
+
+              <p class="note">Manual entry example; claims are not extracted automatically.</p>
+            </aside>
+
+          </div>
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 4: SOURCE & EVIDENCE
+             ======================================================== -->
+        <section id="evidence" class="section">
+          <p class="eyebrow">03 · SHOW YOUR WORK</p>
+          <h2>Source &amp; evidence records</h2>
+
+          <article class="card">
+
+            <!-- Table of sources (scrolls sideways on small screens) -->
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th>Publisher</th>
+                    <th>Date</th>
+                    <th>Evidence type</th>
+                    <th>Summary</th>
+                  </tr>
+                </thead>
+                <tbody>
+
+                  <tr>
+                    <td>
+                      <a target="_blank" rel="noopener noreferrer"
+                         href="https://www.noaa.gov/news-release/atlantic-hurricane-season-races-to-finish-within-range-of-predicted-number-of-named-storms">
+                        NOAA 2024 Atlantic season summary ↗
+                      </a>
+                    </td>
+                    <td>NOAA</td>
+                    <td>25 Nov 2024</td>
+                    <td>Supporting</td>
+                    <td>Reports 18 named storms.</td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <a target="_blank" rel="noopener noreferrer"
+                         href="https://www.nhc.noaa.gov/data/tcr/index.php?season=2024">
+                        North Atlantic weather summary ↗
+                      </a>
+                    </td>
+                    <td>National Hurricane Center</td>
+                    <td>2025</td>
+                    <td>Supporting</td>
+                    <td>Lists seasonal storm totals.</td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <a target="_blank" rel="noopener noreferrer"
+                         href="https://www.ncei.noaa.gov/news/national-climate-202413">
+                        Assessing U.S. climate in 2024 ↗
+                      </a>
+                    </td>
+                    <td>NOAA NCEI</td>
+                    <td>10 Jan 2025</td>
+                    <td>Contextual</td>
+                    <td>Year-end climate overview.</td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Collapsible form: click the summary to open or close it -->
+            <details>
+              <summary>Add a source record</summary>
+
+              <form action="#evidence" method="get" class="form-grid">
+
+                <label>
+                  Source title
+                  <input required>
+                </label>
+
+                <label>
+                  Publisher
+                  <input required>
+                </label>
+
+                <label>
+                  Source URL
+                  <input type="url" required>
+                </label>
+
+                <label>
+                  Date
+                  <input type="date">
+                </label>
+
+                <label>
+                  Evidence type
+                  <select>
+                    <option>Supporting</option>
+                    <option>Contradicting</option>
+                    <option>Contextual</option>
+                  </select>
+                </label>
+
+                <label>
+                  Summary
+                  <textarea required></textarea>
+                </label>
+
+                <button class="button primary" type="submit">Save source</button>
+              </form>
+            </details>
+
+          </article>
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 5: VERIFICATION REVIEW
+             ======================================================== -->
+        <section id="review" class="section">
+          <p class="eyebrow">04 · WEIGH THE RECORD</p>
+          <h2>Verification review</h2>
+
+          <div class="columns">
+
+            <!-- Left card: the claim being reviewed and its evidence -->
+            <article class="card">
+              <p class="pill supported">CLM-024 · Supported</p>
+
+              <blockquote>
+                “The Atlantic basin saw 18 named storms during the 2024 hurricane season.”
+              </blockquote>
+
+              <h3>Supporting evidence</h3>
+              <p>NOAA reports 18 named storms in the Atlantic basin during 2024.</p>
+
+              <a target="_blank" rel="noopener noreferrer"
+                 href="https://www.noaa.gov/news-release/atlantic-hurricane-season-races-to-finish-within-range-of-predicted-number-of-named-storms">
+                Open NOAA source ↗
+              </a>
+
+              <p>Reviewer: Aisha Mehta · 24 Oct 2026</p>
+            </article>
+
+            <!-- Right card: form to record a finding -->
+            <aside class="card">
+              <h3>Record a finding</h3>
+
+              <form action="#review" method="get">
+
+                <label>
+                  Status
+                  <select>
+                    <option>Unverified</option>
+                    <option selected>Supported</option>
+                    <option>Contradicted</option>
+                    <option>Partially supported</option>
+                    <option>Insufficient evidence</option>
+                  </select>
+                </label>
+
+                <label>
+                  Reviewer comments
+                  <textarea required>Claim matches the cited season summary.</textarea>
+                </label>
+
+                <button class="button primary" type="submit">Save review</button>
+              </form>
+
+              <p class="note">Static review example; status is not saved.</p>
+            </aside>
+
+          </div>
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 6: ARTICLE APPROVAL
+             ======================================================== -->
+        <section id="approval" class="section">
+          <p class="eyebrow">05 · EDITORIAL DECISION</p>
+          <h2>Article approval</h2>
+
+          <article class="card">
+            <h3>A closer look at the 2024 Atlantic season</h3>
+            <p>Northline Journal · 8 claims reviewed · 5 supported · 2 partial · 1 unverified</p>
+            <p>Reviewer comments: Two claims need narrower historical wording; one estimate needs a source.</p>
+            <p>Final decision: Pending editor review</p>
+
+            <!-- Decision buttons -->
+            <div class="actions">
+              <button class="button" type="button">Reject article</button>
+              <button class="button" type="button">Request changes</button>
+              <button class="button primary" type="button">Approve article</button>
+            </div>
+          </article>
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 7: ACTIVITY OVERVIEW
+             ======================================================== -->
+        <section id="activity" class="section">
+          <p class="eyebrow">06 · DESK ACTIVITY</p>
+          <h2>Activity overview</h2>
+
+          <article class="card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reviewer</th>
+                  <th>Action</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Aisha Mehta</td>
+                  <td>Claim reviewed</td>
+                  <td>24 Oct 2026</td>
+                </tr>
+                <tr>
+                  <td>Jonah Reed</td>
+                  <td>Evidence added</td>
+                  <td>24 Oct 2026</td>
+                </tr>
+                <tr>
+                  <td>Leah Chen</td>
+                  <td>Approval completed</td>
+                  <td>22 Oct 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+
+        <!-- Page footer -->
+        <footer>
+          Verity Editorial Desk · Digital Fact-Checking Workflow · CSE326 Internet Programming
+        </footer>
+
+      </div><!-- end .page -->
+    </main>
+
+  </div><!-- end .app-shell -->
+
+</body>
+</html>
